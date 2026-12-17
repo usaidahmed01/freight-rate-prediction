@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+assessment_readme.md
+freight-rate-ml-assessment-1-.pdf
