@@ -10,11 +10,10 @@ FEATURES = [
     "is_flatbed",
     "is_reefer",
     "day_of_week",
-    "market_daily",
 ]
 
-def get_market_by_day(df):
-    return df.groupby("date")["market_index"].mean()
+# def get_market_by_day(df):
+#     return df.groupby("date")["market_index"].mean()
 
 def get_city_coords(train):
     pickups = train[["pickup", "pickup_lat", "pickup_lon"]]
@@ -33,12 +32,12 @@ def add_coords(df, city_coords):
     df["delivery_lon"] = df["delivery"].map(city_coords["lon"])
     return df
 
-def build_features(df, market_by_day):
+def build_features(df):
     df = df.copy()
     df["is_flatbed"] = (df["equipment"] == "Flatbed").astype(int)
     df["is_reefer"] = (df["equipment"] == "Reefer").astype(int)
     df["day_of_week"] = df["date"].dt.dayofweek
-    df["market_daily"] = df["date"].map(market_by_day)
+    # df["market_daily"] = df["date"].map(market_by_day)
     return df[FEATURES]
 
 if __name__ == "__main__":
@@ -52,12 +51,12 @@ if __name__ == "__main__":
     train = clean(train, weight_medians, is_training=True)
     valid = clean(valid, weight_medians)
 
-    X_train = build_features(train, get_market_by_day(train))
-    X_valid = build_features(valid, get_market_by_day(valid))
+    X_train = build_features(train)
+    X_valid = build_features(valid)
 
     city_coords = get_city_coords(train)
     december = add_coords(december, city_coords)
-    X_december = build_features(december, get_market_by_day(valid))
+    X_december = build_features(december)
 
     print(X_train.shape, X_valid.shape, X_december.shape)
     print("Missing:", X_train.isna().sum().sum(), X_valid.isna().sum().sum(), X_december.isna().sum().sum())
