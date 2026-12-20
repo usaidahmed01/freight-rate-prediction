@@ -12,9 +12,6 @@ FEATURES = [
     "day_of_week",
 ]
 
-# def get_market_by_day(df):
-#     return df.groupby("date")["market_index"].mean()
-
 def get_city_coords(train):
     pickups = train[["pickup", "pickup_lat", "pickup_lon"]]
     pickups.columns = ["city", "lat", "lon"]
@@ -37,7 +34,6 @@ def build_features(df):
     df["is_flatbed"] = (df["equipment"] == "Flatbed").astype(int)
     df["is_reefer"] = (df["equipment"] == "Reefer").astype(int)
     df["day_of_week"] = df["date"].dt.dayofweek
-    # df["market_daily"] = df["date"].map(market_by_day)
     return df[FEATURES]
 
 if __name__ == "__main__":
