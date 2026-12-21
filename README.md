@@ -5,6 +5,8 @@ Built for the Spotter Machine Learning Engineer assessment.
 
 **Result:** 1.82% mean absolute percentage error (MAPE) on a held-out time period, against 3.77% for a simple baseline.
 
+**Video walkthrough:** [Loom (4 min)](https://www.loom.com/share/76ac1c91896d4d229181461f790e2cba) · **Report:** [report/report.pdf](report/report.pdf)
+
 ## Results
 
 Trained on January to August 2025, tested on September and October 2025:
@@ -50,7 +52,7 @@ src/features.py                       feature engineering
 src/train_predict.py                  trains the final model and writes the submission files
 notebooks/01_eda.ipynb                data exploration and quality checks
 notebooks/02_model_experiments.ipynb  model comparison and walk-forward validation
-report/report.docx                    written report
+report/report.pdf                    written report
 validation_predictions.csv            final predictions for the 12,000 validation loads
 december_predictions.csv              predictions for the December chart
 ```
